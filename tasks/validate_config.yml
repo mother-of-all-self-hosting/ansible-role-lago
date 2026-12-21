@@ -27,6 +27,8 @@
     - { "old": "lago_front_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
     - { "old": "lago_pdf_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
     - { "old": "lago_front_environment_variable_lago_rsa_private_key", "new": "<removed> (it never reached the frontend container; the API is what needs the key, via `lago_api_environment_variable_lago_rsa_private_key`)" }
+    - { "old": "lago_http_header_xss_protection", "new": "<removed> (deprecated; use lago_api_http_header_content_security_policy instead)" }
+    - { "old": "lago_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Lago settings not defined
   ansible.builtin.fail:

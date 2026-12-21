@@ -73,14 +73,6 @@ lago_container_labels_traefik_hostname: "{{ lago_hostname }}"
 lago_container_labels_traefik_path_prefix: "{{ lago_path_prefix }}"
 lago_container_labels_traefik_entrypoints: web-secure
 
-# Specifies the value of the `X-XSS-Protection` header
-# Stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.
-#
-# Learn more about it is here:
-# - https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection
-# - https://portswigger.net/web-security/cross-site-scripting/reflected
-lago_http_header_xss_protection: "1; mode=block"
-
 # Specifies the value of the `X-Content-Type-Options` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
 lago_http_header_content_type_options: nosniff
@@ -91,22 +83,11 @@ lago_http_header_content_security_policy: frame-ancestors 'self'
 
 # Specifies the value of the `Permissions-Policy` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
-lago_http_header_permissions_policy: "{{ 'interest-cohort=()' if lago_floc_optout_enabled else '' }}"
+lago_http_header_permissions_policy: ""
 
 # Specifies the value of the `Strict-Transport-Security` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
 lago_http_header_strict_transport_security: "max-age=31536000; includeSubDomains{{ '; preload' if lago_hsts_preload_enabled else '' }}"
-
-# Controls whether to send a "Permissions-Policy interest-cohort=();" header along with all responses
-#
-# Learn more about what it is here:
-# - https://www.eff.org/deeplinks/2021/03/googles-floc-terrible-idea
-# - https://paramdeo.com/blog/opting-your-website-out-of-googles-floc-network
-# - https://amifloced.org/
-#
-# Of course, a better solution is to just stop using browsers (like Chrome), which participate in such tracking practices.
-# See: `lago_http_header_permissions_policy`
-lago_floc_optout_enabled: true
 
 # Controls if HSTS preloading is enabled
 #
@@ -209,7 +190,6 @@ lago_api_container_labels_traefik_additional_response_headers: "{{ lago_api_cont
 lago_api_container_labels_traefik_additional_response_headers_auto: |
   {{
     {}
-    | combine ({'X-XSS-Protection': lago_http_header_xss_protection} if lago_http_header_xss_protection else {})
     | combine ({'X-Content-Type-Options': lago_http_header_content_type_options} if lago_http_header_content_type_options else {})
     | combine ({'Content-Security-Policy': lago_http_header_content_security_policy} if lago_http_header_content_security_policy else {})
     | combine ({'Permissions-Policy': lago_http_header_permissions_policy} if lago_http_header_permissions_policy else {})
@@ -487,7 +467,6 @@ lago_front_container_labels_traefik_additional_response_headers: "{{ lago_front_
 lago_front_container_labels_traefik_additional_response_headers_auto: |
   {{
     {}
-    | combine ({'X-XSS-Protection': lago_http_header_xss_protection} if lago_http_header_xss_protection else {})
     | combine ({'X-Content-Type-Options': lago_http_header_content_type_options} if lago_http_header_content_type_options else {})
     | combine ({'Content-Security-Policy': lago_http_header_content_security_policy} if lago_http_header_content_security_policy else {})
     | combine ({'Permissions-Policy': lago_http_header_permissions_policy} if lago_http_header_permissions_policy else {})
@@ -658,7 +637,6 @@ lago_pdf_container_labels_traefik_additional_response_headers: "{{ lago_pdf_cont
 lago_pdf_container_labels_traefik_additional_response_headers_auto: |
   {{
     {}
-    | combine ({'X-XSS-Protection': lago_http_header_xss_protection} if lago_http_header_xss_protection else {})
     | combine ({'X-Content-Type-Options': lago_http_header_content_type_options} if lago_http_header_content_type_options else {})
     | combine ({'Content-Security-Policy': lago_http_header_content_security_policy} if lago_http_header_content_security_policy else {})
     | combine ({'Permissions-Policy': lago_http_header_permissions_policy} if lago_http_header_permissions_policy else {})
